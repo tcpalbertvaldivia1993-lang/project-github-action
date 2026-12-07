@@ -9,6 +9,9 @@ dist/
 .pytest_cache/
 .ruff_cache/
 
+# Secretos locales
+.env
+
 # Jupyter
 .ipynb_checkpoints/
 

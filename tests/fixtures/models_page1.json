@@ -1,0 +1,35 @@
+[
+ {
+  "_id": "621ffdc136468d709f180294",
+  "id": "sentence-transformers/all-MiniLM-L6-v2",
+  "author": "sentence-transformers",
+  "lastModified": "2026-06-01T06:29:13.000Z",
+  "likes": 5876,
+  "downloads": 152560676,
+  "pipeline_tag": "sentence-similarity",
+  "library_name": "sentence-transformers",
+  "createdAt": "2022-03-02T23:29:05.000Z"
+ },
+ {
+  "_id": "65dee9413aec0530562b4f09",
+  "id": "argmaxinc/whisperkit-coreml",
+  "author": "argmaxinc",
+  "lastModified": "2026-08-19T16:57:48.000Z",
+  "likes": 219,
+  "downloads": 104922168,
+  "pipeline_tag": "automatic-speech-recognition",
+  "library_name": "whisperkit",
+  "createdAt": "2024-02-28T08:05:21.000Z"
+ },
+ {
+  "_id": "68e41003885f21b4d7258fcf",
+  "id": "autogluon/chronos-2",
+  "author": "autogluon",
+  "lastModified": "2026-06-05T11:59:59.000Z",
+  "likes": 42,
+  "downloads": 99859906,
+  "pipeline_tag": "time-series-forecasting",
+  "library_name": "chronos-forecasting",
+  "createdAt": "2025-10-06T18:52:51.000Z"
+ }
+]

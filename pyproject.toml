@@ -3,30 +3,40 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sales-analysis"
-version = "0.1.0"
-description = "Análisis de ventas con Jupyter: proyecto de práctica para 'Learning GitHub Actions'"
+name = "hub-insights"
+version = "0.2.0"
+description = "Pipeline Hugging Face Hub API -> Neon (Postgres) -> Jupyter, para practicar 'Learning GitHub Actions'"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
+    "requests>=2.31",
+    "psycopg[binary]>=3.2",
     "pandas>=2.2",
     "matplotlib>=3.8",
+    "python-dotenv>=1.0",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8",
+    "responses>=0.25",
     "nbmake>=1.5",
     "ruff>=0.6",
     "jupyter",
     "ipykernel",
 ]
 
+[project.scripts]
+hub-ingest = "hub_insights.ingest:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+markers = [
+    "integration: necesita una base de datos Postgres real (TEST_DATABASE_URL)",
+]
 
 [tool.ruff]
 line-length = 100
