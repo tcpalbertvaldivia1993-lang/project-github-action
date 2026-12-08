@@ -1,0 +1,88 @@
+# Capítulo 2 · How Does Actions Work?
+#
+# Primer workflow del proyecto. Muestra las piezas del capítulo:
+#   evento (on) -> workflow -> jobs -> steps (uses / run) -> runner (runs-on)
+#
+# Flujo de los jobs:
+#
+#   saludo ──┐
+#            ├──▶ tests      (saludo y api-hf van en PARALELO; tests espera a ambos con needs)
+#   api-hf ──┘
+
+# Nombre del workflow que aparece en la pestaña Actions
+name: Hola Actions (cap. 2)
+
+# ── EVENTOS ─────────────────────────────────────────────────────────────────
+on:
+  # 1) Operación en el repositorio: push a main o a las ramas de capítulo,
+  #    con calificador de ramas (filtro)
+  push:
+    branches:
+      - main
+      - 'cap-*'
+  # 2) Operación en el repositorio: pull request contra main
+  pull_request:
+    branches:
+      - main
+  # 3) Disparo manual desde la pestaña Actions (¡con guion bajo, no "workflow-dispatch"!)
+  workflow_dispatch:
+
+# ── JOBS ────────────────────────────────────────────────────────────────────
+jobs:
+  # Job 1: solo steps "run" (comandos de shell). Sin needs -> arranca en paralelo
+  saludo:
+    runs-on: ubuntu-latest # runner alojado por GitHub con Ubuntu
+    steps:
+      - name: Saludo
+        run: echo "¡Hola desde GitHub Actions! 👋"
+
+      # GitHub define variables de entorno por defecto en todos los runners (más en el cap. 6)
+      - name: ¿Qué evento me ha disparado?
+        run: |
+          echo "Evento:      $GITHUB_EVENT_NAME"
+          echo "Repositorio: $GITHUB_REPOSITORY"
+          echo "Ref (rama):  $GITHUB_REF_NAME"
+          echo "Commit SHA1: $GITHUB_SHA"
+          echo "Lanzado por: $GITHUB_ACTOR"
+
+      - name: ¿En qué máquina (runner) estoy?
+        run: |
+          echo "Runner: $RUNNER_NAME ($RUNNER_OS, $RUNNER_ARCH)"
+          uname -a
+          echo "CPUs: $(nproc)"
+          python3 --version
+
+  # Job 2: también sin needs -> se ejecuta A LA VEZ que "saludo", en OTRO runner
+  api-hf:
+    runs-on: ubuntu-latest
+    steps:
+      # El runner tiene acceso a Internet: consultamos la misma API que usa el proyecto.
+      # -g evita que curl interprete los corchetes de expand[] como un patrón.
+      # jq (preinstalado en los runners de Ubuntu) formatea el JSON
+      - name: Top 3 modelos de Hugging Face
+        run: |
+          curl -fsSg "https://huggingface.co/api/models?sort=downloads&direction=-1&limit=3&expand[]=downloads&expand[]=likes" \
+            | jq -r '.[] | "\(.id): \(.downloads) descargas, \(.likes) likes"'
+
+  # Job 3: needs -> espera a que "saludo" y "api-hf" terminen con éxito
+  tests:
+    needs: [saludo, api-hf]
+    runs-on: ubuntu-latest
+    steps:
+      # uses: invoca una action predefinida (github.com/actions/checkout, versión v7).
+      # Sin parámetros: por defecto descarga el código de ESTE repositorio y ESTE commit
+      - name: Descargar el código
+        uses: actions/checkout@v7
+
+      # uses + with: invoca una action y le pasa parámetros (inputs)
+      - name: Instalar Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      # run: comandos de shell en el runner, uno tras otro (los steps son secuenciales)
+      - name: Instalar dependencias
+        run: pip install -e ".[dev]"
+
+      - name: Tests unitarios
+        run: pytest
