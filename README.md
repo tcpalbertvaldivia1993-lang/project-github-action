@@ -53,7 +53,7 @@ y se marca con el tag `cap-NN`. Para ver el proyecto tal como quedó en un capí
 | Cap. | Tema | Qué se aplica | Estado |
 |---|---|---|---|
 | 1 | The Basics | Pipeline HF API → Neon → notebooks, repo en GitHub | ✅ [guía](docs/capitulos/01-the-basics.md) |
-| 2 | How Does Actions Work? | Primer workflow: eventos, jobs, steps | ⏳ |
+| 2 | How Does Actions Work? | Primer workflow: eventos, jobs en paralelo y con `needs`, steps `uses`/`run` | ✅ [guía](docs/capitulos/02-how-does-actions-work.md) |
 | 3 | What's in an Action? | Acciones del Marketplace, `with:`, versiones | ⏳ |
 | 4 | Working with Workflows | CI de Python: lint, tests, notebooks | ⏳ |
 | 5 | Runners | Runners alojados en GitHub y self-hosted (WSL) | ⏳ |
